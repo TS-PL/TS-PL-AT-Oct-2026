@@ -7,16 +7,12 @@ export default class PlansPage extends BasePage {
 
     this.url = 'https://' + 'st2016.inv.bg/settings/plan';
 
-    this.title = 'Абонаментен план - QA Ground'; // Провери в браузъра таба дали е точно това заглавие
+    this.title = 'Абонаментен план - QA Ground';
   }
 
-  // Намира конкретната колона (карта) на плана по неговото заглавие
   getPlanColumn(planName: string): Locator {
-    return this.page
-      .locator('div, td')
-      .filter({
-        has: this.page.getByText(planName, { exact: true }),
-      })
-      .last();
+    return this.page.locator('.plansv2container').filter({
+      has: this.page.locator('h3').getByText(planName, { exact: true }),
+    });
   }
 }

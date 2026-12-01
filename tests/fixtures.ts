@@ -14,6 +14,7 @@ import DocumentSteps from '@tests/steps/Document.steps';
 
 import PlansPage from '@tests/pages/Plans.page';
 import PlansSteps from '@tests/steps/Plans.steps';
+import ClientsSteps from '@tests/steps/Clients.steps';
 
 type MyFixtures = {
   loginPage: LoginPage;
@@ -30,6 +31,7 @@ type MyFixtures = {
 
   plansPage: PlansPage;
   plansSteps: PlansSteps;
+  clientsSteps: ClientsSteps;
 };
 
 export const test = baseTest.extend<MyFixtures>({
@@ -82,5 +84,8 @@ export const test = baseTest.extend<MyFixtures>({
   },
   plansSteps: async ({ page, newInvoicePage, plansPage }, use) => {
     await use(new PlansSteps(page, newInvoicePage, plansPage));
+  },
+  clientsSteps: async ({ page, homePage, clientsPage }, use) => {
+    await use(new ClientsSteps(page, homePage, clientsPage));
   },
 });
