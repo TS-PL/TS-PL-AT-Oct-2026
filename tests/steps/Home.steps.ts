@@ -6,6 +6,8 @@ import NewInvoicePage from '@tests/pages/New.Invoice.page';
 import ClientsPage from '@tests/pages/Clients.page';
 import ArticlesPage from '@tests/pages/Articles.page';
 import DocumentsPage from '@tests/pages/Documents.page';
+import path from 'path';
+import projectDir from '@tests/resources/enums/projectDir';
 
 export default class HomeSteps {
   public readonly page: Page;
@@ -67,6 +69,14 @@ export default class HomeSteps {
       await this.homePage.USER_PANEL_BUTTON.click();
       await this.homePage.EXIT_BUTTON.click();
       await expect(this.page).toHaveTitle(this.loginPage.title);
+    });
+  }
+
+  async saveAuthenticationState() {
+    await test.step('Save Authentication State', async () => {
+      await this.page
+        .context()
+        .storageState({ path: path.join(projectDir, `tests/resources/auth.json`) });
     });
   }
 }

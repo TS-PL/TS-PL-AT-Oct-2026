@@ -1,5 +1,6 @@
 import { test as baseTest } from '@playwright/test';
 
+// UI Fixtures
 import LoginPage from '@tests/pages/Login.page';
 import HomePage from '@tests/pages/Home.page';
 import NewInvoicePage from '@tests/pages/New.Invoice.page';
@@ -11,6 +12,10 @@ import SharedSteps from '@tests/steps/Shared.steps';
 import LoginSteps from '@tests/steps/Login.steps';
 import HomeSteps from '@tests/steps/Home.steps';
 import DocumentSteps from '@tests/steps/Document.steps';
+
+// API Fixtures
+import InvBgApi from '@tests/api/Inv.bg.api';
+import ApiSteps from '@tests/api/Api.steps';
 
 type MyFixtures = {
   loginPage: LoginPage;
@@ -24,6 +29,9 @@ type MyFixtures = {
   loginSteps: LoginSteps;
   homeSteps: HomeSteps;
   documentSteps: DocumentSteps;
+
+  invBgApi: InvBgApi;
+  apiSteps: ApiSteps;
 };
 
 export const test = baseTest.extend<MyFixtures>({
@@ -46,8 +54,8 @@ export const test = baseTest.extend<MyFixtures>({
     await use(new DocumentsPage(page, context));
   },
 
-  sharedSteps: async ({ page, loginPage }, use) => {
-    await use(new SharedSteps(page, loginPage));
+  sharedSteps: async ({ page, loginPage, homePage }, use) => {
+    await use(new SharedSteps(page, loginPage, homePage));
   },
   loginSteps: async ({ page, loginPage, homePage }, use) => {
     await use(new LoginSteps(page, loginPage, homePage));
@@ -60,5 +68,12 @@ export const test = baseTest.extend<MyFixtures>({
     use,
   ) => {
     await use(new HomeSteps(page, loginPage, homePage, newInvoicePage, clientsPage, articlesPage, documentsPage));
+  },
+
+  invBgApi: async ({ request }, use) => {
+    await use(new InvBgApi(request));
+  },
+  apiSteps: async ({ invBgApi }, use) => {
+    await use(new ApiSteps(invBgApi));
   },
 });
