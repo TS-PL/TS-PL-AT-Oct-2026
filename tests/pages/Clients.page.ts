@@ -9,7 +9,6 @@ export default class ClientsPage extends BasePage {
   public readonly DELETE_BUTTON: Locator;
   public readonly DELETE_CONFIRM_BUTTON: Locator;
   public readonly SUCCESS_MESSAGE: Locator;
-  public readonly CLIENT_CHECKBOX: (clientName: string) => Locator;
   public readonly CLIENT_ROW: (clientName: string) => Locator;
   public readonly CLIENT_ROWS: Locator;
 
@@ -34,9 +33,9 @@ export default class ClientsPage extends BasePage {
       .last();
     this.SUCCESS_MESSAGE = this.page.locator('#okmsg');
     this.CLIENT_ROW = (clientName: string) =>
-      this.page.getByRole('row').filter({ hasText: clientName });
-    this.CLIENT_CHECKBOX = (clientName: string) =>
-      this.CLIENT_ROW(clientName).getByRole('checkbox');
+      this.page
+        .getByRole('row')
+        .filter({ has: this.page.getByRole('link', { name: clientName, exact: true }) });
     this.CLIENT_ROWS = this.page
       .locator('#clients_form tr')
       .filter({ has: this.page.locator('a[href*="/clients/manage/view/"]') });

@@ -11,9 +11,9 @@ export default class SharedSteps {
     this.loginPage = loginPage;
   }
 
-  async navigateToSite() {
+  async navigateToSite(options?: { timeout?: number }) {
     await test.step('Navigate to Site', async () => {
-      await this.page.goto('https://st2016.inv.bg');
+      await this.page.goto('https://st2016.inv.bg', options);
       await expect(this.page).toHaveTitle(this.loginPage.title);
     });
   }

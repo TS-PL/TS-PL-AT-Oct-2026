@@ -4,7 +4,7 @@ import { test } from '@tests/fixtures';
 import { Credentials } from '@tests/resources/enums/Credentials';
 
 test('Verify all payment plans', async ({ sharedSteps, loginSteps, homeSteps, plansSteps }) => {
-  await sharedSteps.navigateToSite();
+  await sharedSteps.navigateToSite({ timeout: 60000 });
   await loginSteps.login(Credentials.USERNAME, Credentials.PASSWORD);
   await homeSteps.navigateToNewInvoicePage();
   await plansSteps.openPlansPage();
@@ -67,7 +67,7 @@ test('Create a new client and delete all five if the limit is reached', async ({
 }) => {
   const clientName = faker.company.name();
 
-  await sharedSteps.navigateToSite();
+  await sharedSteps.navigateToSite({ timeout: 60000 });
   await loginSteps.login(Credentials.USERNAME, Credentials.PASSWORD);
   await homeSteps.navigateToClientsPage();
   await clientsSteps.clearClientsIfAtLimit();

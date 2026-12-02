@@ -19,11 +19,7 @@ export default class ClientsSteps {
       }
 
       for (let index = 0; index < clientCount; index++) {
-        const clientName = await this.clientsPage.CLIENT_ROWS.nth(index)
-          .getByRole('link')
-          .first()
-          .innerText();
-        await this.clientsPage.CLIENT_CHECKBOX(clientName).check();
+        await this.clientsPage.CLIENT_ROWS.nth(index).getByRole('checkbox').check();
       }
 
       await this.clientsPage.DELETE_BUTTON.click();
