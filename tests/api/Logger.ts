@@ -6,7 +6,7 @@ export default class Logger {
     method: string,
     url: string,
     headers: Record<string, string>,
-    body?: Record<string, string>,
+    body?: Record<string, unknown>,
   ): Promise<void> {
     await test.info().attach('Request Details', {
       body:
@@ -14,8 +14,8 @@ export default class Logger {
         ': ' +
         url +
         '\n' +
-        JSON.stringify({ headers }, null, 2) +
-        (body ? '\n' + JSON.stringify({ body }, null, 2) : ''),
+        JSON.stringify(headers, null, 2) +
+        (body ? '\n' + JSON.stringify(body, null, 2) : ''),
       contentType: 'application/json',
     });
   }
@@ -28,7 +28,7 @@ export default class Logger {
           'Response status: ' +
           response.status() +
           '\n' +
-          JSON.stringify({ responseBody }, null, 2),
+          JSON.stringify(responseBody, null, 2),
         contentType: 'application/json',
       });
     } catch (error) {
@@ -39,7 +39,7 @@ export default class Logger {
             'Response status: ' +
             response.status() +
             '\n' +
-            JSON.stringify({ responseText }, null, 2),
+            JSON.stringify(responseText, null, 2),
           contentType: 'application/json',
         });
       } catch (error) {

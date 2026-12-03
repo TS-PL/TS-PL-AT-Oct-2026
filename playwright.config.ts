@@ -79,7 +79,12 @@ export default defineConfig({
     // Projects used during Automation QA Course:
     {
       name: 'Google Chrome',
-      testIgnore: ['upload.file.spec.ts', 'api.automation.spec.ts'],
+      testIgnore: [
+        'upload.file.spec.ts',
+        'api.automation.spec.ts',
+        'auth.setup.ts',
+        'api.auth.setup.ts',
+      ],
       use: {
         ...devices['Desktop Chrome'],
         channel: 'chrome',
@@ -106,9 +111,15 @@ export default defineConfig({
       dependencies: ['UI Authentication'],
     },
     {
+      name: 'API Authentication',
+      testMatch: 'api.auth.setup.ts',
+      use: {},
+    },
+    {
       name: 'API',
       testMatch: 'api.automation.spec.ts',
       use: {},
+      dependencies: ['API Authentication'],
     },
 
     // Example projects for different browsers:
