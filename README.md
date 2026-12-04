@@ -175,3 +175,9 @@ git push -u origin lesson-01-your-name
 ## Locator Browser Addons
 
 - Selectors Hub
+
+## API Schema Validator Packages
+
+- `https://www.npmjs.com/package/playwright-ajv-schema-validator` - best in my opinion as it provides report attachments as well
+- `https://openapi-ts.dev/` - most used
+- `https://zod.dev/` - good alternative
