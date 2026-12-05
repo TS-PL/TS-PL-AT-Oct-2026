@@ -6,6 +6,7 @@ import NewInvoicePage from '@tests/pages/New.Invoice.page';
 import ClientsPage from '@tests/pages/Clients.page';
 import ArticlesPage from '@tests/pages/Articles.page';
 import DocumentsPage from '@tests/pages/Documents.page';
+import PaymentPlansPage from '@tests/pages/PaymentPlans.page';
 
 export default class HomeSteps {
   public readonly page: Page;
@@ -15,6 +16,7 @@ export default class HomeSteps {
   public readonly articlesPage: ArticlesPage;
   public readonly documentsPage: DocumentsPage;
   public readonly loginPage: LoginPage;
+  public readonly paymentPlansPage: PaymentPlansPage;
 
   constructor(
     page: Page,
@@ -24,6 +26,7 @@ export default class HomeSteps {
     clientsPage: ClientsPage,
     articlesPage: ArticlesPage,
     documentsPage: DocumentsPage,
+    paymentPlansPage: PaymentPlansPage,
   ) {
     this.page = page;
     this.loginPage = loginPage;
@@ -32,6 +35,7 @@ export default class HomeSteps {
     this.clientsPage = clientsPage;
     this.articlesPage = articlesPage;
     this.documentsPage = documentsPage;
+    this.paymentPlansPage = paymentPlansPage;
   }
 
   async navigateToNewInvoicePage() {
@@ -59,6 +63,14 @@ export default class HomeSteps {
     await test.step('Navigate to Documents Page', async () => {
       await this.homePage.DOCUMENTS_BUTTON.click();
       await expect(this.page).toHaveTitle(this.documentsPage.title);
+    });
+  }
+
+  async navigateToPaymentPlansPage() {
+    await test.step('Navigate to Payments plan Page', async () => {
+      await this.navigateToNewInvoicePage();
+      await this.newInvoicePage.HIGHER_PLAN_BUTTON.click();
+      await expect(this.page).toHaveTitle(this.paymentPlansPage.title);
     });
   }
 
