@@ -117,7 +117,7 @@ export default defineConfig({
     },
     {
       name: 'API',
-      testMatch: 'api.automation.spec.ts',
+      testMatch: ['api.automation.spec.ts', '**/homework-08.spec.ts'],
       use: {},
       dependencies: ['API Authentication'],
     },
