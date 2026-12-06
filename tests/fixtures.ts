@@ -7,11 +7,15 @@ import NewInvoicePage from '@tests/pages/New.Invoice.page';
 import ClientsPage from '@tests/pages/Clients.page';
 import ArticlesPage from '@tests/pages/Articles.page';
 import DocumentsPage from '@tests/pages/Documents.page';
+import PlansPage from '@tests/pages/Plans.page';
+import NewClientPage from '@tests/pages/New.Client.page';
 
 import SharedSteps from '@tests/steps/Shared.steps';
 import LoginSteps from '@tests/steps/Login.steps';
 import HomeSteps from '@tests/steps/Home.steps';
 import DocumentSteps from '@tests/steps/Document.steps';
+import PlansSteps from '@tests/steps/Plans.steps';
+import ClientsSteps from '@tests/steps/Clients.steps';
 
 // API Fixtures
 import InvBgApi from '@tests/api/Inv.bg.api';
@@ -24,11 +28,15 @@ type MyFixtures = {
   clientsPage: ClientsPage;
   articlesPage: ArticlesPage;
   documentsPage: DocumentsPage;
+  plansPage: PlansPage;
+  newClientPage: NewClientPage;
 
   sharedSteps: SharedSteps;
   loginSteps: LoginSteps;
   homeSteps: HomeSteps;
   documentSteps: DocumentSteps;
+  plansSteps: PlansSteps;
+  clientsSteps: ClientsSteps;
 
   invBgApi: InvBgApi;
   apiSteps: ApiSteps;
@@ -53,6 +61,12 @@ export const test = baseTest.extend<MyFixtures>({
   documentsPage: async ({ page, context }, use) => {
     await use(new DocumentsPage(page, context));
   },
+  plansPage: async ({ page, context }, use) => {
+    await use(new PlansPage(page, context));
+  },
+  newClientPage: async ({ page, context }, use) => {
+    await use(new NewClientPage(page, context));
+  },
 
   sharedSteps: async ({ page, loginPage, homePage }, use) => {
     await use(new SharedSteps(page, loginPage, homePage));
@@ -62,6 +76,12 @@ export const test = baseTest.extend<MyFixtures>({
   },
   documentSteps: async ({ page, documentsPage }, use) => {
     await use(new DocumentSteps(page, documentsPage));
+  },
+  plansSteps: async ({ page, newInvoicePage, plansPage }, use) => {
+    await use(new PlansSteps(page, newInvoicePage, plansPage));
+  },
+  clientsSteps: async ({ page, clientsPage, newClientPage }, use) => {
+    await use(new ClientsSteps(page, clientsPage, newClientPage));
   },
   homeSteps: async (
     { page, loginPage, homePage, newInvoicePage, clientsPage, articlesPage, documentsPage },
