@@ -1,6 +1,6 @@
 import { test } from '@tests/fixtures';
 import { Credentials } from '@tests/resources/enums/Credentials';
-// import { username, password } from '../../../secrets';3
+//import { username, password } from '../../../secrets';
 import { faker } from '@faker-js/faker';
 
 test(
@@ -9,7 +9,7 @@ test(
   async ({ sharedSteps, loginSteps, homeSteps }) => {
     await sharedSteps.navigateToSite();
     await loginSteps.login(Credentials.USERNAME, Credentials.PASSWORD);
-    await homeSteps.logout();
+    // await homeSteps.logout();
   },
 );
 

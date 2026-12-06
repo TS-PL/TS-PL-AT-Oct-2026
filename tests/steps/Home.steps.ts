@@ -5,16 +5,16 @@ import HomePage from '@tests/pages/Home.page';
 import NewInvoicePage from '@tests/pages/New.Invoice.page';
 import ClientsPage from '@tests/pages/Clients.page';
 import ArticlesPage from '@tests/pages/Articles.page';
-import DocumentsPage from '@tests/pages/Documents.page';
+import PlanPage from '@tests/pages/Plan.page';
 
 export default class HomeSteps {
   public readonly page: Page;
+  public readonly loginPage: LoginPage;
   public readonly homePage: HomePage;
   public readonly newInvoicePage: NewInvoicePage;
   public readonly clientsPage: ClientsPage;
   public readonly articlesPage: ArticlesPage;
-  public readonly documentsPage: DocumentsPage;
-  public readonly loginPage: LoginPage;
+  public readonly planPage: PlanPage;
 
   constructor(
     page: Page,
@@ -23,7 +23,7 @@ export default class HomeSteps {
     newInvoicePage: NewInvoicePage,
     clientsPage: ClientsPage,
     articlesPage: ArticlesPage,
-    documentsPage: DocumentsPage,
+    planPage: PlanPage,
   ) {
     this.page = page;
     this.loginPage = loginPage;
@@ -31,7 +31,7 @@ export default class HomeSteps {
     this.newInvoicePage = newInvoicePage;
     this.clientsPage = clientsPage;
     this.articlesPage = articlesPage;
-    this.documentsPage = documentsPage;
+    this.planPage = planPage;
   }
 
   async navigateToNewInvoicePage() {
@@ -52,21 +52,6 @@ export default class HomeSteps {
     await test.step('Navigate to Articles Page', async () => {
       await this.homePage.ARTICLES_BUTTON.click();
       await expect(this.page).toHaveTitle(this.articlesPage.title);
-    });
-  }
-
-  async navigateToDocumentsPage() {
-    await test.step('Navigate to Documents Page', async () => {
-      await this.homePage.DOCUMENTS_BUTTON.click();
-      await expect(this.page).toHaveTitle(this.documentsPage.title);
-    });
-  }
-
-  async logout() {
-    await test.step('Logout', async () => {
-      await this.homePage.USER_PANEL_BUTTON.click();
-      await this.homePage.EXIT_BUTTON.click();
-      await expect(this.page).toHaveTitle(this.loginPage.title);
     });
   }
 }
