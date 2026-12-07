@@ -79,10 +79,6 @@ export default defineConfig({
     // Projects used during Automation QA Course:
     {
       name: 'Google Chrome',
-      testMatch: [
-        '**/*.@(spec|test).?(c|m)[jt]s?(x)',
-        '**/petar-karachorov/homework-[5-7]-Pkarachorov-spec.ts',
-      ],
       testIgnore: [
         'upload.file.spec.ts',
         'api.automation.spec.ts',
