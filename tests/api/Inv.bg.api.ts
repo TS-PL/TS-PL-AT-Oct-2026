@@ -1,4 +1,5 @@
 import { APIRequestContext, APIResponse } from '@playwright/test';
+import type { ClientRequest } from '@tests/api/ClientRequest';
 import Logger from '@tests/api/Logger';
 
 export default class InvBgApi {
@@ -6,13 +7,13 @@ export default class InvBgApi {
   private readonly baseUrl: string;
   private readonly headers: Record<string, string>;
 
-  constructor(request: APIRequestContext) {
+  constructor(request: APIRequestContext, token = process.env.API_TOKEN) {
     this.request = request;
     this.baseUrl = 'https://api.inv.bg/v3';
     this.headers = {
       Accept: 'application/json',
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${process.env.API_TOKEN}`,
+      Authorization: `Bearer ${token}`,
       'Accept-Language': 'bg',
     };
   }
@@ -28,6 +29,7 @@ export default class InvBgApi {
     username: string,
     password: string,
     domain: string,
+    { logDetails = true }: { logDetails?: boolean } = {},
   ): Promise<APIResponse> {
     const url: string = `${this.baseUrl}/login/token`;
     const headers: Record<string, string> = {
@@ -40,12 +42,12 @@ export default class InvBgApi {
       domain: domain,
     };
 
-    await Logger.logRequestDetails('POST', url, headers, body);
+    if (logDetails) await Logger.logRequestDetails('POST', url, headers, body);
     const response: APIResponse = await this.request.post(url, {
       headers: headers,
       data: body,
     });
-    await Logger.logResponseDetails(response);
+    if (logDetails) await Logger.logResponseDetails(response);
 
     return response;
   }
@@ -180,5 +182,27 @@ export default class InvBgApi {
     await Logger.logResponseDetails(response);
 
     return response;
+  }
+
+  async postClient(client: ClientRequest): Promise<APIResponse> {
+    return this.request.post(`${this.baseUrl}/clients`, {
+      headers: this.headers,
+      data: client,
+    });
+  }
+
+  async getClient(id: number): Promise<APIResponse> {
+    return this.request.get(`${this.baseUrl}/clients/${id}`, { headers: this.headers });
+  }
+
+  async patchClient(id: number, address: string): Promise<APIResponse> {
+    return this.request.patch(`${this.baseUrl}/clients/${id}`, {
+      headers: this.headers,
+      data: { address },
+    });
+  }
+
+  async deleteClient(id: number): Promise<APIResponse> {
+    return this.request.delete(`${this.baseUrl}/clients/${id}`, { headers: this.headers });
   }
 }
