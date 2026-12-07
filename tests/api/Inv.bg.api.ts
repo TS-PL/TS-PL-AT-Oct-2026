@@ -1,4 +1,5 @@
 import { APIRequestContext, APIResponse } from '@playwright/test';
+import type { ClientRequest } from '@tests/api/ClientRequest';
 import Logger from '@tests/api/Logger';
 
 export default class InvBgApi {
@@ -180,5 +181,27 @@ export default class InvBgApi {
     await Logger.logResponseDetails(response);
 
     return response;
+  }
+
+  async postClient(client: ClientRequest): Promise<APIResponse> {
+    return this.request.post(`${this.baseUrl}/clients`, {
+      headers: this.headers,
+      data: client,
+    });
+  }
+
+  async getClient(id: number): Promise<APIResponse> {
+    return this.request.get(`${this.baseUrl}/clients/${id}`, { headers: this.headers });
+  }
+
+  async patchClient(id: number, address: string): Promise<APIResponse> {
+    return this.request.patch(`${this.baseUrl}/clients/${id}`, {
+      headers: this.headers,
+      data: { address },
+    });
+  }
+
+  async deleteClient(id: number): Promise<APIResponse> {
+    return this.request.delete(`${this.baseUrl}/clients/${id}`, { headers: this.headers });
   }
 }
