@@ -181,3 +181,9 @@ git push -u origin lesson-01-your-name
 - `https://www.npmjs.com/package/playwright-ajv-schema-validator` - best in my opinion as it provides report attachments as well
 - `https://openapi-ts.dev/` - most used
 - `https://zod.dev/` - good alternative
+
+## Freelance Work Sites:
+
+- `https://www.upwork.com/`
+- `https://terratest.gruntwork.io/`
+- `https://utest.com/`

@@ -84,6 +84,7 @@ export default defineConfig({
         'api.automation.spec.ts',
         'auth.setup.ts',
         'api.auth.setup.ts',
+        'homework-08.spec.ts',
       ],
       use: {
         ...devices['Desktop Chrome'],
@@ -117,7 +118,7 @@ export default defineConfig({
     },
     {
       name: 'API',
-      testMatch: 'api.automation.spec.ts',
+      testMatch: ['api.automation.spec.ts', 'homework-08.spec.ts'],
       use: {},
       dependencies: ['API Authentication'],
     },

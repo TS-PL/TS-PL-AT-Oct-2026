@@ -12,7 +12,6 @@
       "@playwright/*": ["./playwright/*"],
       "@tests/*": ["./tests/*"],
       "@playwright.config": ["./playwright.config.ts"],
-      "@testconfig": ["./testConfig.ts"]
     }
   }
 }
