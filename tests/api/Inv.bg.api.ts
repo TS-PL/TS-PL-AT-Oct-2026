@@ -1,5 +1,6 @@
 import { APIRequestContext, APIResponse } from '@playwright/test';
 import Logger from '@tests/api/Logger';
+import { Client } from '@tests/interfaces/Client';
 
 export default class InvBgApi {
   readonly request: APIRequestContext;
@@ -161,7 +162,10 @@ export default class InvBgApi {
     const url: string = `${this.baseUrl}/items/${id}`;
 
     await Logger.logRequestDetails('PATCH', url, this.headers);
-    const response: APIResponse = await this.request.patch(url, { headers: this.headers, data: { name: name } });
+    const response: APIResponse = await this.request.patch(url, {
+      headers: this.headers,
+      data: { name: name },
+    });
     await Logger.logResponseDetails(response);
 
     return response;
@@ -179,6 +183,78 @@ export default class InvBgApi {
     const response: APIResponse = await this.request.delete(url, { headers: this.headers });
     await Logger.logResponseDetails(response);
 
+    return response;
+  }
+
+  /**
+   * Creates a new client in the system.
+   * @param {Client} clientData - The client data object.
+   * @returns {Promise<APIResponse>}
+   */
+  async postClient(clientData: Client): Promise<APIResponse> {
+    const url: string = `${this.baseUrl}/clients`;
+    const body = clientData as unknown as Record<string, unknown>;
+
+    await Logger.logRequestDetails('POST', url, this.headers, body);
+    const response: APIResponse = await this.request.post(url, {
+      headers: this.headers,
+      data: body,
+    });
+    await Logger.logResponseDetails(response);
+    return response;
+  }
+
+  /**
+   * Retrieves client details by ID.
+   * @param {number | string} clientId - The ID of the client.
+   * @returns {Promise<APIResponse>}
+   */
+  async getClientById(clientId: number | string): Promise<APIResponse> {
+    const url: string = `${this.baseUrl}/clients/${clientId}`;
+
+    await Logger.logRequestDetails('GET', url, this.headers);
+    const response: APIResponse = await this.request.get(url, {
+      headers: this.headers,
+    });
+    await Logger.logResponseDetails(response);
+    return response;
+  }
+
+  /**
+   * Updates an existing client by ID.
+   * @param {number | string} clientId - The ID of the client.
+   * @param {Partial<Client>} updatedData - The fields to update.
+   * @returns {Promise<APIResponse>}
+   */
+  async patchClientById(
+    clientId: number | string,
+    updatedData: Partial<Client>,
+  ): Promise<APIResponse> {
+    const url: string = `${this.baseUrl}/clients/${clientId}`;
+    const body = updatedData as unknown as Record<string, unknown>;
+
+    await Logger.logRequestDetails('PATCH', url, this.headers, body);
+    const response: APIResponse = await this.request.patch(url, {
+      headers: this.headers,
+      data: body,
+    });
+    await Logger.logResponseDetails(response);
+    return response;
+  }
+
+  /**
+   * Deletes a client by ID.
+   * @param {number | string} clientId - The ID of the client.
+   * @returns {Promise<APIResponse>}
+   */
+  async deleteClientById(clientId: number | string): Promise<APIResponse> {
+    const url: string = `${this.baseUrl}/clients/${clientId}`;
+
+    await Logger.logRequestDetails('DELETE', url, this.headers);
+    const response: APIResponse = await this.request.delete(url, {
+      headers: this.headers,
+    });
+    await Logger.logResponseDetails(response);
     return response;
   }
 }
